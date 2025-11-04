@@ -1,0 +1,35 @@
+{% extends 'nutriapp_frond/base.html' %}
+
+{% block title %}Editar Comida | NutriApp{% endblock %}
+
+{% block content %}
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card shadow-lg border-0 rounded-4" style="max-width: 700px; width: 100%;">
+    <div class="card-header bg-success text-white text-center py-3 rounded-top-4">
+      <h3 class="mb-0 fw-bold">✏️ Editar Comida</h3>
+    </div>
+    <div class="card-body p-4">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-info">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+          {{ form.as_p }}
+        </div>
+        <div class="d-flex justify-content-between">
+          <a href="{% url 'listar_comidas' %}" class="btn btn-outline-secondary px-4">
+            ⬅️ Cancelar
+          </a>
+          <button type="submit" class="btn btn-success px-4">
+            💾 Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

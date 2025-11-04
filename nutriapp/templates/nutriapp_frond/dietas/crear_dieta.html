@@ -1,0 +1,31 @@
+{% extends 'nutriapp_frond/base.html' %}
+
+{% block title %}Crear Dieta | NutriApp{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold text-success mb-4">Nueva Dieta</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="tipo_dieta" class="form-label">Tipo de Dieta</label>
+    <input type="text" name="tipo_dieta" id="tipo_dieta" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label for="descripcion" class="form-label">Descripción</label>
+    <textarea name="descripcion" id="descripcion" class="form-control" rows="3" required></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="usuario" class="form-label">Asignar a Usuario</label>
+    <select name="usuario" id="usuario" class="form-select" required>
+      <option value="">Seleccione un usuario</option>
+      {% for usuario in usuarios %}
+      <option value="{{ usuario.id_usuario }}">{{ usuario.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">💾 Guardar</button>
+  <a href="{% url 'listar_dietas' %}" class="btn btn-secondary">↩️ Volver</a>
+</form>
+{% endblock %}

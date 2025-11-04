@@ -1,0 +1,28 @@
+{% extends 'nutriapp_frond/base.html' %}
+
+{% block title %}Nueva Comida | NutriApp{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="fw-bold text-success mb-4">➕ Registrar Nueva Comida</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        {{ form.as_p }}
+      </div>
+      <div class="card-footer text-end">
+        <a href="{% url 'listar_comidas' %}" class="btn btn-secondary">⬅️ Volver</a>
+        <button type="submit" class="btn btn-success">💾 Guardar</button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'nutriapp_frond/base.html' %}
+
+{% block title %}Nuevo Usuario | NutriApp{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-success fw-bold mb-4">Nuevo Usuario</h2>
+
+    <form method="POST" class="row g-3">
+        {% csrf_token %}
+
+        <!-- Nombre -->
+        <div class="col-md-4">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" required>
+        </div>
+
+        <!-- Edad -->
+        <div class="col-md-2">
+            <label for="edad" class="form-label">Edad</label>
+            <input type="number" name="edad" class="form-control" required min="1">
+        </div>
+
+        <!-- Género -->
+        <div class="col-md-2">
+            <label for="genero" class="form-label">Género</label>
+            <select name="genero" class="form-select" required>
+                <option value="">Seleccione...</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </div>
+
+        <!-- Peso -->
+        <div class="col-md-2">
+            <label for="peso" class="form-label">Peso (kg)</label>
+            <input type="number" name="peso" class="form-control" step="0.1" required>
+        </div>
+
+        <!-- Altura -->
+        <div class="col-md-2">
+            <label for="altura" class="form-label">Altura (cm)</label>
+            <input type="number" name="altura" class="form-control" step="0.1" required>
+        </div>
+
+        <!-- Nivel de actividad (1 a 10) -->
+        <div class="col-md-4">
+            <label for="nivel_actividad" class="form-label">Nivel de Actividad Física (1-10)</label>
+            <select name="nivel_actividad" class="form-select" required>
+                <option value="">Seleccione...</option>
+                {% for i in 1|to:10 %}
+                    <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+            <small class="text-muted">1 = Muy sedentario, 10 = Muy activo</small>
+        </div>
+
+        <!-- Horario de Alimentación -->
+        <div class="col-md-4">
+            <label for="horario_alimentacion" class="form-label">Horario de Alimentación</label>
+            <select name="horario_alimentacion" class="form-select" required>
+                <option value="">Seleccione...</option>
+                <option value="7 a 8 AM">7 a 8 AM (Desayuno)</option>
+                <option value="12 a 1 PM">12 a 1 PM (Almuerzo)</option>
+                <option value="7 a 8 PM">7 a 8 PM (Cena)</option>
+            </select>
+        </div>
+
+        <!-- Preferencias -->
+        <div class="col-md-8">
+            <label for="preferencias" class="form-label">Preferencias Alimenticias</label>
+            <select name="preferencias" class="form-select">
+                <option value="">Seleccione...</option>
+                <option value="Sin restricciones">Sin restricciones</option>
+                <option value="Vegetariano">Vegetariano</option>
+                <option value="Vegano">Vegano</option>
+                <option value="Baja en carbohidratos">Baja en carbohidratos</option>
+                <option value="Alta en proteínas">Alta en proteínas</option>
+                <option value="Sin gluten">Sin gluten</option>
+                <option value="Sin lactosa">Sin lactosa</option>
+            </select>
+        </div>
+
+        <!-- Botones -->
+        <div class="col-12 mt-3">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{% url 'usuario_list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

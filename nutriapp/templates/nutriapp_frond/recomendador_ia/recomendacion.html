@@ -1,0 +1,35 @@
+{% extends 'nutriapp_frond/base.html' %}
+{% block title %}Recomendaciones IA{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="fw-bold text-success">Recomendaciones automáticas IA</h2>
+
+  {% if data.error %}
+    <div class="alert alert-danger">{{ data.error }}</div>
+  {% else %}
+    <p><strong>Usuario:</strong> {{ data.usuario }}</p>
+    <p><strong>Meta calórica:</strong> {{ data.calorias_objetivo }} kcal</p>
+    <p><strong>Total recomendado:</strong> {{ data.total_calorias }} kcal</p>
+    <p><small>{{ data.nota }}</small></p>
+
+    {% for comida in data.comidas %}
+      <div class="card mt-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-bold text-primary">{{ comida.nombre }}</h5>
+          <table class="table table-sm table-striped">
+            <thead><tr><th>Propiedad</th><th>Valor</th></tr></thead>
+            <tbody>
+              {% for prop in comida.propiedades %}
+              <tr>
+                <td>{{ prop.propiedad }}</td>
+                <td>{{ prop.valor }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

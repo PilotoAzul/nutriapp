@@ -1,0 +1,42 @@
+{% extends 'nutriapp_frond/base.html' %}
+{% block title %}Nueva Meta | NutriApp{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold text-success mb-4">➕ Registrar Meta</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Tipo de Meta</label>
+    <input type="text" class="form-control" name="tipo_meta" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descripción</label>
+    <textarea class="form-control" name="descripcion" rows="3" required></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Fecha de Inicio</label>
+    <input type="date" class="form-control" name="fecha_inicio" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Fecha de Fin</label>
+    <input type="date" class="form-control" name="fecha_fin" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Usuario</label>
+    <select class="form-select" name="usuario" required>
+      <option value="">Seleccione un usuario</option>
+      {% for u in usuarios %}
+        <option value="{{ u.id_usuario }}">{{ u.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">Guardar Meta</button>
+  <a href="{% url 'listar_metas' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

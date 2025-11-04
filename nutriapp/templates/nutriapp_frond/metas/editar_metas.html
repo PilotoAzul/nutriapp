@@ -1,0 +1,42 @@
+{% extends 'nutriapp_frond/base.html' %}
+{% block title %}Editar Meta | NutriApp{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold text-success mb-4">✏️ Editar Meta</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Tipo de Meta</label>
+    <input type="text" class="form-control" name="tipo_meta" value="{{ meta.tipo_meta }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descripción</label>
+    <textarea class="form-control" name="descripcion" rows="3" required>{{ meta.descripcion }}</textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Fecha de Inicio</label>
+    <input type="date" class="form-control" name="fecha_inicio" value="{{ meta.fecha_inicio|date:'Y-m-d' }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Fecha de Fin</label>
+    <input type="date" class="form-control" name="fecha_fin" value="{{ meta.fecha_fin|date:'Y-m-d' }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Usuario</label>
+    <select class="form-select" name="usuario" required>
+      {% for u in usuarios %}
+        <option value="{{ u.id_usuario }}" {% if u.id_usuario == meta.usuario.id_usuario %}selected{% endif %}>{{ u.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">Guardar Cambios</button>
+  <a href="{% url 'listar_metas' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
+

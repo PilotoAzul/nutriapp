@@ -1,0 +1,17 @@
+{% extends 'nutriapp_frond/base.html' %}
+{% block title %}Inicio Usuario{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  {% if request.user.is_authenticated %}
+      <h2 class="text-success">¡Bienvenido, {{ request.user.username }}!</h2>
+      <p>Aquí verás tus recomendaciones, tu perfil y tu progreso.</p>
+      <a href="{% url 'logout' %}" class="btn btn-danger mt-3">Cerrar sesión</a>
+     
+
+  {% else %}
+      <p>No has iniciado sesión.</p>
+      <a href="{% url 'login' %}" class="btn btn-success">Iniciar sesión</a>
+  {% endif %}
+</div>
+{% endblock %}
